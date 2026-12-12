@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Анкети — RESTART 22</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="/" target="_blank" rel="noopener">RESTART<span>22</span></a>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-on" role="tab" aria-selected="true" data-tab="list">Анкети</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="chats">Чати</button>
+    </nav>
+    <button class="btn btn-ghost" type="button" data-reload>Оновити</button>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" data-stats aria-label="Статистика"></section>
+
+    <!-- Список анкет -->
+    <section data-view="list">
+      <div class="filters">
+        <input class="input search" type="search" placeholder="Пошук: ім'я, нік, текст відповіді" data-f="q" aria-label="Пошук">
+        <select class="input" data-f="status" aria-label="Статус">
+          <option value="">Усі статуси</option>
+          <option value="new">Нові</option>
+          <option value="approved">Прийняті</option>
+          <option value="waitlist">Резерв</option>
+          <option value="rejected">Відхилені</option>
+        </select>
+        <select class="input" data-f="flag" aria-label="Позначка">
+          <option value="">Усі позначки</option>
+          <option value="priority">Пріоритет</option>
+          <option value="risk">Ризик</option>
+          <option value="minor">До 18 років</option>
+          <option value="nochat">Прийняті без чату</option>
+        </select>
+        <select class="input" data-f="support_style" aria-label="Що мотивує"></select>
+        <select class="input" data-f="comm_style" aria-label="Формат спілкування"></select>
+        <div class="filters-actions">
+          <button class="btn btn-ghost" type="button" data-copy-nicks>Копіювати ніки</button>
+          <button class="btn" type="button" data-export>Експорт CSV</button>
+        </div>
+      </div>
+      <p class="hint" data-count></p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Ім'я</th>
+              <th>Telegram</th>
+              <th>Готовність</th>
+              <th>Позначки</th>
+              <th>Що мотивує</th>
+              <th>Формат</th>
+              <th>Роль у чаті</th>
+              <th>Енергія</th>
+              <th>Статус</th>
+              <th>Чат</th>
+            </tr>
+          </thead>
+          <tbody data-rows></tbody>
+        </table>
+      </div>
+      <p class="empty" data-empty hidden>Анкет за цими фільтрами немає. Змініть фільтри або дочекайтеся перших заявок.</p>
+    </section>
+
+    <!-- Розподіл по чатах -->
+    <section data-view="chats" hidden>
+      <p class="hint">Тут прийняті учасники, згруповані за полем «Чат». Чат призначається в картці анкети. Під кожним чатом видно, скільки в ньому ініціаторів, і чи збігається тон спілкування.</p>
+      <div class="chats" data-chats></div>
+    </section>
+  </main>
+
+  <!-- Картка анкети -->
+  <div class="scrim" data-scrim hidden></div>
+  <aside class="drawer" data-drawer aria-hidden="true" aria-labelledby="d-title" role="dialog">
+    <div class="drawer-head">
+      <div>
+        <h2 id="d-title" data-d-title></h2>
+        <p class="hint" data-d-sub></p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="manage">
+        <div class="seg" role="radiogroup" aria-label="Статус" data-d-status>
+          <label><input type="radio" name="d-status" value="new"><span>Нова</span></label>
+          <label><input type="radio" name="d-status" value="approved"><span>Прийняти</span></label>
+          <label><input type="radio" name="d-status" value="waitlist"><span>Резерв</span></label>
+          <label><input type="radio" name="d-status" value="rejected"><span>Відхилити</span></label>
+        </div>
+        <label class="field">
+          <span>Чат</span>
+          <input class="input" type="text" list="chat-list" maxlength="60" placeholder="Напр. Чат 1" data-d-chat>
+          <datalist id="chat-list" data-chat-list></datalist>
+        </label>
+        <label class="field">
+          <span>Нотатка</span>
+          <textarea class="input" rows="3" maxlength="2000" placeholder="Видно лише в адмінці" data-d-note></textarea>
+        </label>
+        <div class="manage-actions">
+          <button class="btn" type="button" data-save>Зберегти</button>
+          <a class="btn btn-ghost" data-d-tg target="_blank" rel="noopener">Написати в Telegram</a>
+          <span class="save-msg" data-save-msg role="status"></span>
+        </div>
+      </div>
+
+      <dl class="answers" data-d-answers></dl>
+
+      <button class="btn btn-danger" type="button" data-delete>Видалити анкету</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

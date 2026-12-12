@@ -1,0 +1,11 @@
+name = "restart22"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "./public"
+
+# База D1 для анкет.
+# 1) npx wrangler d1 create restart22
+# 2) Скопіюйте database_id з відповіді сюди.
+[[d1_databases]]
+binding = "DB"
+database_name = "restart22"
+database_id = "ВСТАВТЕ_СЮДИ_DATABASE_ID"

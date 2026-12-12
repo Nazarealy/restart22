@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RESTART 22 — 22 дні, щоб вийти з дня сурка</title>
+  <meta name="description" content="22 дні щоденних завдань, звітів і підтримки в Telegram. 15 учасників. Заповни анкету, щоб потрапити в потік.">
+  <meta property="og:title" content="RESTART 22 — 22 дні, щоб вийти з дня сурка">
+  <meta property="og:description" content="Справа не в лінощах. Ти просто живеш без системи. 22 дні, 15 учасників, щоденні завдання в Telegram.">
+  <meta name="theme-color" content="#2B36D9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B36D9'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23FFB224'%3E22%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Мобільна верхня панель (на ноутбуках прихована) -->
+  <div class="topbar">
+    <a class="logo" href="#top" aria-label="RESTART 22, на початок">RESTART<span>22</span></a>
+    <button class="topbar-progress" type="button" aria-controls="sidebar" aria-expanded="false" data-menu-toggle>
+      <span class="topbar-count"><b data-answered>0</b>/15</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      <span class="sr-only">Відкрити список питань</span>
+    </button>
+    <div class="topbar-bar" aria-hidden="true"><i data-progress-fill></i></div>
+  </div>
+
+  <!-- Бокова навігація -->
+  <aside class="sidebar" id="sidebar" aria-label="Навігація по анкеті">
+    <a class="logo" href="#top">RESTART<span>22</span></a>
+
+    <div class="progress" aria-live="polite">
+      <div class="progress-bar" aria-hidden="true"><i data-progress-fill></i></div>
+      <p class="progress-label">Заповнено <b data-answered>0</b> з 15</p>
+    </div>
+
+    <nav class="nav" data-nav>
+      <a class="nav-link nav-top" href="#about" data-target="about">Про проєкт</a>
+      <!-- питання додає app.js -->
+    </nav>
+
+    <a class="btn btn-side" href="#submit">До кнопки «Надіслати»</a>
+  </aside>
+  <div class="scrim" data-scrim hidden></div>
+
+  <main class="main" id="top">
+
+    <!-- HERO -->
+    <header class="hero" id="hero" data-section="about">
+      <div class="hero-copy">
+        <p class="hero-kicker">Онлайн-челендж у Telegram на 22 дні</p>
+        <h1 class="hero-title">Справа не в&nbsp;лінощах. Ти просто живеш без&nbsp;системи.</h1>
+        <p class="hero-lead">22 дні щоденних завдань, звітів і підтримки. Ти розбереш, де ти зараз, обереш напрямок і збереш день, яким керуєш ти, а не хаос.</p>
+        <div class="hero-actions">
+          <a class="btn btn-sun" href="#q-name_age">Заповнити анкету</a>
+          <span class="hero-note">15 місць. Анкета займає близько 7 хвилин.</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="days" data-days></div>
+        <p class="days-caption"><span>день 1</span><span>фініш</span></p>
+      </div>
+    </header>
+
+    <!-- ПРО ПРОЄКТ -->
+    <section class="about" id="about" data-section="about">
+      <div class="about-head">
+        <h2 class="about-title">Мотивація не працює. Працює дисципліна.</h2>
+        <p class="about-text">Книжки, мотиваційні відео і «нове життя з понеділка» не спрацювали, бо не було системи, відповідальності й видимого прогресу. Тут вони будуть щодня.</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>22</dt><dd>дні без пропусків</dd></div>
+        <div><dt>15</dt><dd>учасників у потоці</dd></div>
+        <div><dt>6:00</dt><dd>завдання дня в Telegram-каналі</dd></div>
+        <div><dt>21:00</dt><dd>звіт у чаті з іншими учасниками</dd></div>
+      </dl>
+
+      <h3 class="stages-title">Чотири етапи</h3>
+      <ol class="stages">
+        <li>
+          <h4>Де ти зараз</h4>
+          <p>Аудит життя, колесо балансу, чого ти хочеш насправді і що тобі заважає.</p>
+        </li>
+        <li>
+          <h4>Напрямок</h4>
+          <p>Три пріоритетні сфери, одна головна. Розбір твого звичайного дня похвилинно.</p>
+        </li>
+        <li>
+          <h4>Система</h4>
+          <p>Розпорядок, плани і звички, які тримають тебе в русі щодня.</p>
+        </li>
+        <li>
+          <h4>Закріплення</h4>
+          <p>Те, що напрацював(ла), продовжує працювати і після 22 днів.</p>
+        </li>
+      </ol>
+
+      <div class="for-whom">
+        <h3>Тобі сюди, якщо</h3>
+        <ul>
+          <li>відкладаєш справи і не доводиш їх до кінця;</li>
+          <li>відчуваєш у собі потенціал, але не знаєш, з чого почати;</li>
+          <li>хочеш змін, але боїшся їх;</li>
+          <li>здається, що життя проходить повз.</li>
+        </ul>
+        <p class="for-whom-note">Результат отримає той, хто пройде від старту до фінішу. Тому ми відбираємо учасників за анкетою.</p>
+      </div>
+    </section>
+
+    <!-- АНКЕТА -->
+    <section class="apply" id="apply" aria-labelledby="apply-title">
+      <div class="apply-head">
+        <h2 id="apply-title">Анкета учасника</h2>
+        <p>15 питань. Відповіді бачать лише організатори. Чернетка зберігається в браузері, тож можна повернутися пізніше.</p>
+      </div>
+
+      <form class="form" data-form novalidate>
+        <div data-questions></div>
+
+        <!-- пастка для ботів: людина це поле не бачить -->
+        <div class="hp" aria-hidden="true">
+          <label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="submit" id="submit">
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>Я погоджуюся, що мене додадуть у Telegram-чат проєкту, а мої відповіді бачитимуть лише організатори.</span>
+          </label>
+          <p class="q-error" data-error-for="consent" role="alert"></p>
+
+          <button class="btn btn-sun btn-submit" type="submit" data-submit>Надіслати анкету</button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="done" data-done hidden tabindex="-1">
+        <div class="done-mark" aria-hidden="true">22</div>
+        <h2>Анкету надіслано</h2>
+        <p>Ми переглянемо відповіді й напишемо тобі в Telegram <b data-done-nick></b>. Перевір, щоб повідомлення від незнайомих людей не потрапляли в архів.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>RESTART 22. Двадцять два дні, щоб вийти з дня сурка.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
